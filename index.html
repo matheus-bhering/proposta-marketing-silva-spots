@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial – Silva Sports</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --preto: #0a0a0a;
+    --branco: #f5f5f0;
+    --amarelo: #F5C400;
+    --cinza: #1a1a1a;
+    --cinza-medio: #2e2e2e;
+    --cinza-claro: #888;
+    --verde: #22c55e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--preto);
+    color: var(--branco);
+    font-family: 'Barlow', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #1f1a00 0%, var(--preto) 65%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(255,255,255,0.03) 39px,
+      rgba(255,255,255,0.03) 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 79px,
+      rgba(255,255,255,0.03) 79px,
+      rgba(255,255,255,0.03) 80px
+    );
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--amarelo);
+    color: var(--preto);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(54px, 10vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.4s forwards;
+  }
+
+  .hero-title span { color: var(--amarelo); }
+
+  .hero-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(22px, 4vw, 38px);
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cinza-claro);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.55s forwards;
+  }
+
+  .hero-desc {
+    max-width: 620px;
+    font-size: 18px;
+    color: #aaa;
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.7s forwards;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--amarelo);
+    color: var(--preto);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 16px 44px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.85s forwards;
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(245,196,0,0.35);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 100px 24px; }
+
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--amarelo);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .section-title em { color: var(--amarelo); font-style: normal; }
+
+  /* ─── DIAGNÓSTICO ─── */
+  .diagnostico { background: var(--cinza); }
+
+  .diag-intro {
+    font-size: 19px;
+    color: #bbb;
+    max-width: 700px;
+    margin-bottom: 60px;
+  }
+
+  .diag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+  }
+
+  .diag-card {
+    background: var(--preto);
+    padding: 36px 32px;
+    border-top: 3px solid #ff3b30;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .diag-card::after {
+    content: '✕';
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    color: #ff3b30;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .diag-card:hover { border-color: #ff6b63; }
+
+  .diag-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .diag-card p { color: #888; font-size: 15px; line-height: 1.5; }
+
+  /* ─── OPORTUNIDADE ─── */
+  .oportunidade { background: var(--preto); }
+
+  .oport-text {
+    font-size: 20px;
+    color: #bbb;
+    max-width: 700px;
+    margin-bottom: 56px;
+    line-height: 1.7;
+  }
+
+  .oport-text strong { color: var(--branco); }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin-bottom: 60px;
+  }
+
+  .stat-box {
+    background: var(--cinza-medio);
+    padding: 40px 28px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--amarelo);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 8px;
+  }
+
+  /* ─── SOLUÇÃO ─── */
+  .solucao { background: var(--cinza); }
+
+  .sol-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    margin-top: 56px;
+  }
+
+  .sol-card {
+    background: var(--preto);
+    padding: 40px 32px;
+    border-top: 3px solid var(--amarelo);
+    transition: background 0.3s;
+  }
+
+  .sol-card:hover { background: #111; }
+
+  .sol-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--amarelo);
+    opacity: 0.25;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .sol-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .sol-card p { color: #888; font-size: 15px; line-height: 1.6; }
+
+  /* ─── COMO FUNCIONA ─── */
+  .como { background: var(--preto); }
+
+  .etapas { margin-top: 56px; display: flex; flex-direction: column; gap: 2px; }
+
+  .etapa {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    background: var(--cinza-medio);
+    transition: background 0.2s;
+  }
+
+  .etapa:hover { background: #222; }
+
+  .etapa-num {
+    background: var(--amarelo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--preto);
+    flex-shrink: 0;
+  }
+
+  .etapa-body { padding: 28px 32px; }
+
+  .etapa-body h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .etapa-body p { color: #888; font-size: 15px; }
+
+  /* ─── MODELO FINANCEIRO ─── */
+  .financeiro { background: var(--cinza); }
+
+  .fin-box {
+    background: var(--preto);
+    border: 1px solid #2a2a2a;
+    padding: 56px 48px;
+    margin-top: 48px;
+    max-width: 800px;
+  }
+
+  .fin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #1e1e1e;
+    gap: 16px;
+  }
+
+  .fin-item:last-child { border-bottom: none; }
+
+  .fin-item-label { font-size: 16px; color: #aaa; }
+  .fin-item-label strong { color: var(--branco); display: block; font-size: 17px; }
+
+  .fin-item-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .fin-item-val.verde { color: var(--verde); }
+  .fin-item-val.amarelo { color: var(--amarelo); }
+  .fin-item-val.cinza { color: #666; }
+
+  .fin-destaque {
+    margin-top: 40px;
+    background: var(--amarelo);
+    color: var(--preto);
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .fin-destaque-icon { font-size: 40px; flex-shrink: 0; }
+
+  .fin-destaque-text p { font-size: 15px; line-height: 1.5; font-weight: 600; }
+
+  /* ─── POR QUÊ FECHAR ─── */
+  .porque { background: var(--preto); }
+
+  .pq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2px;
+    margin-top: 56px;
+  }
+
+  .pq-card {
+    background: var(--cinza-medio);
+    padding: 40px 28px;
+    text-align: center;
+  }
+
+  .pq-icon { font-size: 44px; margin-bottom: 16px; display: block; }
+
+  .pq-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .pq-card p { font-size: 14px; color: #888; line-height: 1.5; }
+
+  /* ─── CTA FINAL ─── */
+  .cta-final {
+    background: var(--amarelo);
+    color: var(--preto);
+    text-align: center;
+    padding: 100px 24px;
+  }
+
+  .cta-final .section-label { color: rgba(0,0,0,0.5); }
+
+  .cta-final .section-title { color: var(--preto); }
+
+  .cta-final p {
+    font-size: 19px;
+    max-width: 600px;
+    margin: 0 auto 48px;
+    opacity: 0.75;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--preto);
+    color: var(--amarelo);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 18px 52px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--cinza);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+    color: #444;
+    letter-spacing: 1px;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 60px;
+    height: 4px;
+    background: var(--amarelo);
+    margin-bottom: 28px;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background: rgba(10,10,10,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--amarelo);
+  }
+
+  .nav-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #555;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 14px 20px; }
+    .fin-box { padding: 32px 20px; }
+    .fin-destaque { flex-direction: column; text-align: center; }
+    .etapa { grid-template-columns: 56px 1fr; }
+    .etapa-body { padding: 20px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Silva Sports</span>
+  <span class="nav-tag">Proposta Comercial · 2025</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-tag">Proposta Exclusiva</div>
+  <h1 class="hero-title">Mais Vendas.<br><span>Menos Esforço.</span></h1>
+  <p class="hero-subtitle">Marketing Digital para Silva Sports</p>
+  <p class="hero-desc">
+    Ana Paula, você tem um produto de qualidade. O que falta é fazer o Brasil inteiro saber disso.
+    Eu cuido de tudo — você só fecha as vendas no WhatsApp.
+  </p>
+  <a href="#diagnostico" class="hero-cta">Ver a Proposta ↓</a>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section class="diagnostico" id="diagnostico">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Ponto de Partida</p>
+      <h2 class="section-title">O que está<br><em>travando</em> o crescimento</h2>
+      <div class="divider"></div>
+      <p class="diag-intro">
+        Você entrega um produto de qualidade — isso é o mais difícil. Mas hoje, quem está fora da Zona da Mata nem sabe que a Silva Sports existe. Esses três pontos estão limitando as vendas:
+      </p>
+    </div>
+    <div class="diag-grid reveal">
+      <div class="diag-card">
+        <h3>Sem Site</h3>
+        <p>Quando alguém pesquisa "uniformes personalizados" no Google, a Silva Sports não aparece. A concorrência aparece. E a venda vai para eles.</p>
+      </div>
+      <div class="diag-card">
+        <h3>Sem Anúncios</h3>
+        <p>Hoje as vendas dependem de indicação. Isso é ótimo, mas não escala. Sem anúncios, o crescimento fica preso no boca a boca.</p>
+      </div>
+      <div class="diag-card">
+        <h3>Instagram Parado</h3>
+        <p>O Instagram é uma vitrine gratuita que você não está usando. Um perfil ativo constrói confiança e atrai clientes novos todo dia — sem pagar nada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPORTUNIDADE -->
+<section class="oportunidade">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">O Cenário</p>
+      <h2 class="section-title">O mercado está<br><em>esperando</em> por você</h2>
+      <div class="divider"></div>
+      <p class="oport-text">
+        Times, academias, empresas, escolas e eventos no Brasil inteiro precisam de uniformes todos os dias.
+        Com a estrutura certa de marketing, a Silva Sports pode <strong>atender clientes de qualquer lugar do Brasil</strong> —
+        de forma escalável e sem depender só do boca a boca.
+      </p>
+    </div>
+    <div class="stats-row reveal">
+      <div class="stat-box">
+        <span class="stat-num">200M+</span>
+        <span class="stat-label">Brasileiros com acesso à internet</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">70%</span>
+        <span class="stat-label">Das compras B2B começam com uma busca no Google</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Anúncios ativos da Silva Sports hoje</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section class="solucao" id="solucao">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">A Proposta</p>
+      <h2 class="section-title">Tudo que vou<br><em>fazer por você</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="sol-grid reveal">
+      <div class="sol-card">
+        <div class="sol-num">01</div>
+        <h3>Site Profissional</h3>
+        <p>Crio um site moderno, bonito e que convence o cliente antes mesmo de falar com você. Aparece no Google, funciona no celular, passa credibilidade.</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-num">02</div>
+        <h3>Tráfego Pago</h3>
+        <p>Anúncios no Google e Instagram focados em quem quer comprar uniforme agora. Cada real investido em anúncio é pensado para trazer retorno real.</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-num">03</div>
+        <h3>Instagram Ativo</h3>
+        <p>Estratégia de conteúdo para crescer o perfil, gerar confiança e transformar seguidores em clientes. Roteiros, ideias e calendário editorial.</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-num">04</div>
+        <h3>Criativos & Conteúdo</h3>
+        <p>Sugiro ideias e roteiros de vídeos e fotos que mostram a qualidade do seu produto de forma que chama atenção e gera desejo de compra.</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-num">05</div>
+        <h3>Marketing Completo</h3>
+        <p>Cuido de toda a jornada do cliente: do primeiro clique no anúncio até o momento em que ele manda mensagem no seu WhatsApp pronto para comprar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Na Prática</p>
+      <h2 class="section-title">Como vai<br><em>funcionar</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="etapas reveal">
+      <div class="etapa">
+        <div class="etapa-num">1</div>
+        <div class="etapa-body">
+          <h3>Estruturação</h3>
+          <p>Crio o site, configuro os perfis e preparo toda a base de marketing da Silva Sports. Você só me passa as informações da empresa.</p>
+        </div>
+      </div>
+      <div class="etapa">
+        <div class="etapa-num">2</div>
+        <div class="etapa-body">
+          <h3>Lançamento dos Anúncios</h3>
+          <p>Subo as campanhas pagas no Google e Instagram. Os primeiros interessados começam a aparecer já nas primeiras semanas.</p>
+        </div>
+      </div>
+      <div class="etapa">
+        <div class="etapa-num">3</div>
+        <div class="etapa-body">
+          <h3>Otimização Contínua</h3>
+          <p>Monitoro os resultados, ajusto os anúncios e melhoro o que está funcionando. Quanto mais tempo, melhor fica.</p>
+        </div>
+      </div>
+      <div class="etapa">
+        <div class="etapa-num">4</div>
+        <div class="etapa-body">
+          <h3>Você Fecha as Vendas</h3>
+          <p>Clientes interessados chegam no seu WhatsApp. Você apresenta, negocia e fecha. Só isso — o resto é comigo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCEIRO -->
+<section class="financeiro" id="proposta">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">O Modelo</p>
+      <h2 class="section-title">Uma parceria<br><em>sem risco</em> pra você</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="fin-box reveal">
+      <div class="fin-item">
+        <div class="fin-item-label">
+          <strong>Implementação</strong>
+          Criação do site + configuração de tudo
+        </div>
+        <div class="fin-item-val verde">R$ 0</div>
+      </div>
+      <div class="fin-item">
+        <div class="fin-item-label">
+          <strong>Mensalidade de gestão</strong>
+          Meu trabalho mensal de marketing
+        </div>
+        <div class="fin-item-val verde">R$ 0</div>
+      </div>
+      <div class="fin-item">
+        <div class="fin-item-label">
+          <strong>Domínio + Hospedagem</strong>
+          Custo real do site na internet (aprox.)
+        </div>
+        <div class="fin-item-val amarelo">~R$ 60–120/ano</div>
+      </div>
+      <div class="fin-item">
+        <div class="fin-item-label">
+          <strong>Verba de Anúncios</strong>
+          Você define o valor — vai direto para o Google/Instagram
+        </div>
+        <div class="fin-item-val amarelo">A definir</div>
+      </div>
+      <div class="fin-item">
+        <div class="fin-item-label">
+          <strong>Minha comissão</strong>
+          Porcentagem sobre cada venda fechada pelos meus canais
+        </div>
+        <div class="fin-item-val amarelo">A combinar</div>
+      </div>
+    </div>
+
+    <div class="fin-destaque reveal" style="margin-top:32px;">
+      <div class="fin-destaque-icon">💡</div>
+      <div class="fin-destaque-text">
+        <p>
+          Você não paga nada pelo meu trabalho. Eu só ganho quando você vende.
+          Isso significa que <strong>meu interesse é exatamente o mesmo que o seu: vender mais.</strong>
+          Se você não vende, eu não ganho. Simples assim.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÊ FECHAR -->
+<section class="porque">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Diferenciais</p>
+      <h2 class="section-title">Por que fechar<br><em>essa parceria</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="pq-grid reveal">
+      <div class="pq-card">
+        <span class="pq-icon">🔒</span>
+        <h3>Zero Risco</h3>
+        <p>Você não desembolsa nada pelo meu trabalho. Só paga os custos reais (site + anúncios) — e só recebo quando você vende.</p>
+      </div>
+      <div class="pq-card">
+        <span class="pq-icon">🌎</span>
+        <h3>Brasil Inteiro</h3>
+        <p>Com o site e os anúncios certos, a Silva Sports pode receber pedidos de qualquer estado — não só da sua cidade.</p>
+      </div>
+      <div class="pq-card">
+        <span class="pq-icon">📱</span>
+        <h3>Você no Controle</h3>
+        <p>Cuido de todo o marketing. Você foca no que faz de melhor: produzir e atender o cliente. Sem complicação, sem técnico.</p>
+      </div>
+      <div class="pq-card">
+        <span class="pq-icon">📈</span>
+        <h3>Cresce com Você</h3>
+        <p>Quanto mais a empresa vende, mais investimos. O marketing acompanha o crescimento da Silva Sports — sem teto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contato">
+  <div class="container">
+    <p class="section-label">Próximo Passo</p>
+    <h2 class="section-title" style="color:var(--preto);">Vamos começar?</h2>
+    <p>
+      A Silva Sports tem tudo para crescer muito além da região. Só falta a estrutura certa.
+      Me diga o que você acha da proposta — e já começamos a conversar sobre os detalhes.
+    </p>
+    <a href="https://wa.me/5531995135007" target="_blank" class="cta-btn">
+      Fechar Parceria
+    </a>
+    <div style="margin-top:40px; border-top: 1px solid rgba(0,0,0,0.15); padding-top:32px;">
+      <p style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:22px; color:var(--preto); letter-spacing:2px; text-transform:uppercase; margin-bottom:4px;">Matheus Bhering</p>
+      <p style="font-size:14px; color:rgba(0,0,0,0.55); letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">Automações & Tráfego</p>
+      <a href="https://wa.me/5531995135007" style="color:var(--preto); font-weight:700; font-size:16px; text-decoration:none; opacity:0.7;">(31) 9 9513-5007</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Silva Sports × Proposta de Marketing Digital · 2025
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Smooth nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
