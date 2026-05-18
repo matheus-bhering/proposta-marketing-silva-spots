@@ -18,26 +18,27 @@
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
   body {
     background: var(--preto);
     color: var(--branco);
     font-family: 'Barlow', sans-serif;
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.6;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 
   /* ─── HERO ─── */
   .hero {
-    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 60px 24px;
+    padding: 90px 20px 60px;
     position: relative;
     overflow: hidden;
     background: radial-gradient(ellipse at 50% 0%, #1f1a00 0%, var(--preto) 65%);
@@ -70,18 +71,18 @@
     color: var(--preto);
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 3px;
     text-transform: uppercase;
-    padding: 6px 18px;
-    margin-bottom: 32px;
+    padding: 6px 16px;
+    margin-bottom: 28px;
     opacity: 0;
     animation: fadeUp 0.6s ease 0.2s forwards;
   }
 
   .hero-title {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(54px, 10vw, 130px);
+    font-size: clamp(52px, 14vw, 130px);
     line-height: 0.9;
     letter-spacing: 2px;
     margin-bottom: 16px;
@@ -93,21 +94,22 @@
 
   .hero-subtitle {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(22px, 4vw, 38px);
+    font-size: clamp(16px, 4.5vw, 38px);
     font-weight: 700;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--cinza-claro);
-    margin-bottom: 40px;
+    margin-bottom: 28px;
     opacity: 0;
     animation: fadeUp 0.7s ease 0.55s forwards;
   }
 
   .hero-desc {
-    max-width: 620px;
-    font-size: 18px;
+    max-width: 580px;
+    font-size: clamp(15px, 4vw, 18px);
     color: #aaa;
-    margin-bottom: 50px;
+    margin-bottom: 40px;
+    padding: 0 4px;
     opacity: 0;
     animation: fadeUp 0.7s ease 0.7s forwards;
   }
@@ -118,41 +120,37 @@
     color: var(--preto);
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 900;
-    font-size: 18px;
+    font-size: 17px;
     letter-spacing: 3px;
     text-transform: uppercase;
-    padding: 16px 44px;
+    padding: 16px 40px;
     text-decoration: none;
     transition: transform 0.2s, box-shadow 0.2s;
     opacity: 0;
     animation: fadeUp 0.7s ease 0.85s forwards;
-  }
-
-  .hero-cta:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px rgba(245,196,0,0.35);
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* ─── SECTION BASE ─── */
-  section { padding: 100px 24px; }
+  section { padding: 72px 20px; }
 
-  .container { max-width: 1000px; margin: 0 auto; }
+  .container { max-width: 1000px; margin: 0 auto; width: 100%; }
 
   .section-label {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 4px;
     text-transform: uppercase;
     color: var(--amarelo);
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .section-title {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(40px, 6vw, 72px);
+    font-size: clamp(36px, 9vw, 72px);
     line-height: 1;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   .section-title em { color: var(--amarelo); font-style: normal; }
@@ -161,21 +159,22 @@
   .diagnostico { background: var(--cinza); }
 
   .diag-intro {
-    font-size: 19px;
+    font-size: clamp(15px, 4vw, 19px);
     color: #bbb;
     max-width: 700px;
-    margin-bottom: 60px;
+    margin-bottom: 40px;
+    line-height: 1.7;
   }
 
   .diag-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: 1fr;
     gap: 2px;
   }
 
   .diag-card {
     background: var(--preto);
-    padding: 36px 32px;
+    padding: 28px 24px;
     border-top: 3px solid #ff3b30;
     position: relative;
     overflow: hidden;
@@ -185,22 +184,21 @@
   .diag-card::after {
     content: '✕';
     position: absolute;
-    top: 20px;
-    right: 24px;
+    top: 18px;
+    right: 20px;
     color: #ff3b30;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
   }
-
-  .diag-card:hover { border-color: #ff6b63; }
 
   .diag-card h3 {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 900;
-    font-size: 22px;
+    font-size: 20px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+    padding-right: 32px;
   }
 
   .diag-card p { color: #888; font-size: 15px; line-height: 1.5; }
@@ -209,10 +207,10 @@
   .oportunidade { background: var(--preto); }
 
   .oport-text {
-    font-size: 20px;
+    font-size: clamp(15px, 4vw, 19px);
     color: #bbb;
     max-width: 700px;
-    margin-bottom: 56px;
+    margin-bottom: 40px;
     line-height: 1.7;
   }
 
@@ -220,31 +218,32 @@
 
   .stats-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: 1fr;
     gap: 2px;
-    margin-bottom: 60px;
+    margin-bottom: 0;
   }
 
   .stat-box {
     background: var(--cinza-medio);
-    padding: 40px 28px;
+    padding: 32px 24px;
     text-align: center;
   }
 
   .stat-num {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 72px;
+    font-size: clamp(56px, 16vw, 72px);
     color: var(--amarelo);
     line-height: 1;
     display: block;
   }
 
   .stat-label {
-    font-size: 13px;
+    font-size: 12px;
     color: #888;
     text-transform: uppercase;
     letter-spacing: 2px;
     margin-top: 8px;
+    line-height: 1.4;
   }
 
   /* ─── SOLUÇÃO ─── */
@@ -252,148 +251,28 @@
 
   .sol-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: 1fr;
     gap: 2px;
-    margin-top: 56px;
+    margin-top: 40px;
   }
 
   .sol-card {
     background: var(--preto);
-    padding: 40px 32px;
+    padding: 32px 24px;
     border-top: 3px solid var(--amarelo);
     transition: background 0.3s;
   }
 
-  .sol-card:hover { background: #111; }
-
   .sol-num {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 52px;
+    font-size: 44px;
     color: var(--amarelo);
     opacity: 0.25;
     line-height: 1;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .sol-card h3 {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 22px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 12px;
-  }
-
-  .sol-card p { color: #888; font-size: 15px; line-height: 1.6; }
-
-  /* ─── COMO FUNCIONA ─── */
-  .como { background: var(--preto); }
-
-  .etapas { margin-top: 56px; display: flex; flex-direction: column; gap: 2px; }
-
-  .etapa {
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    background: var(--cinza-medio);
-    transition: background 0.2s;
-  }
-
-  .etapa:hover { background: #222; }
-
-  .etapa-num {
-    background: var(--amarelo);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 36px;
-    color: var(--preto);
-    flex-shrink: 0;
-  }
-
-  .etapa-body { padding: 28px 32px; }
-
-  .etapa-body h3 {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 20px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 6px;
-  }
-
-  .etapa-body p { color: #888; font-size: 15px; }
-
-  /* ─── MODELO FINANCEIRO ─── */
-  .financeiro { background: var(--cinza); }
-
-  .fin-box {
-    background: var(--preto);
-    border: 1px solid #2a2a2a;
-    padding: 56px 48px;
-    margin-top: 48px;
-    max-width: 800px;
-  }
-
-  .fin-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 0;
-    border-bottom: 1px solid #1e1e1e;
-    gap: 16px;
-  }
-
-  .fin-item:last-child { border-bottom: none; }
-
-  .fin-item-label { font-size: 16px; color: #aaa; }
-  .fin-item-label strong { color: var(--branco); display: block; font-size: 17px; }
-
-  .fin-item-val {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: 22px;
-    text-align: right;
-    white-space: nowrap;
-  }
-
-  .fin-item-val.verde { color: var(--verde); }
-  .fin-item-val.amarelo { color: var(--amarelo); }
-  .fin-item-val.cinza { color: #666; }
-
-  .fin-destaque {
-    margin-top: 40px;
-    background: var(--amarelo);
-    color: var(--preto);
-    padding: 28px 32px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-
-  .fin-destaque-icon { font-size: 40px; flex-shrink: 0; }
-
-  .fin-destaque-text p { font-size: 15px; line-height: 1.5; font-weight: 600; }
-
-  /* ─── POR QUÊ FECHAR ─── */
-  .porque { background: var(--preto); }
-
-  .pq-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 2px;
-    margin-top: 56px;
-  }
-
-  .pq-card {
-    background: var(--cinza-medio);
-    padding: 40px 28px;
-    text-align: center;
-  }
-
-  .pq-icon { font-size: 44px; margin-bottom: 16px; display: block; }
-
-  .pq-card h3 {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 900;
     font-size: 20px;
@@ -402,24 +281,141 @@
     margin-bottom: 10px;
   }
 
-  .pq-card p { font-size: 14px; color: #888; line-height: 1.5; }
+  .sol-card p { color: #888; font-size: 15px; line-height: 1.6; }
+
+  /* ─── COMO FUNCIONA ─── */
+  .como { background: var(--preto); }
+
+  .etapas { margin-top: 40px; display: flex; flex-direction: column; gap: 2px; }
+
+  .etapa {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    background: var(--cinza-medio);
+  }
+
+  .etapa-num {
+    background: var(--amarelo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    color: var(--preto);
+    flex-shrink: 0;
+    min-height: 80px;
+  }
+
+  .etapa-body { padding: 22px 20px; }
+
+  .etapa-body h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .etapa-body p { color: #888; font-size: 14px; line-height: 1.5; }
+
+  /* ─── MODELO FINANCEIRO ─── */
+  .financeiro { background: var(--cinza); }
+
+  .fin-box {
+    background: var(--preto);
+    border: 1px solid #2a2a2a;
+    padding: 28px 20px;
+    margin-top: 40px;
+    max-width: 800px;
+    width: 100%;
+  }
+
+  .fin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-bottom: 1px solid #1e1e1e;
+    gap: 12px;
+  }
+
+  .fin-item:last-child { border-bottom: none; }
+
+  .fin-item-label { font-size: 14px; color: #aaa; flex: 1; }
+  .fin-item-label strong { color: var(--branco); display: block; font-size: 15px; margin-bottom: 2px; }
+
+  .fin-item-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    text-align: right;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .fin-item-val.verde { color: var(--verde); }
+  .fin-item-val.amarelo { color: var(--amarelo); }
+  .fin-item-val.cinza { color: #666; }
+
+  .fin-destaque {
+    margin-top: 32px;
+    background: var(--amarelo);
+    color: var(--preto);
+    padding: 24px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .fin-destaque-icon { font-size: 32px; flex-shrink: 0; line-height: 1.3; }
+
+  .fin-destaque-text p { font-size: 14px; line-height: 1.6; font-weight: 600; }
+
+  /* ─── POR QUÊ FECHAR ─── */
+  .porque { background: var(--preto); }
+
+  .pq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  .pq-card {
+    background: var(--cinza-medio);
+    padding: 28px 20px;
+    text-align: center;
+  }
+
+  .pq-icon { font-size: 36px; margin-bottom: 12px; display: block; }
+
+  .pq-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 17px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .pq-card p { font-size: 13px; color: #888; line-height: 1.5; }
 
   /* ─── CTA FINAL ─── */
   .cta-final {
     background: var(--amarelo);
     color: var(--preto);
     text-align: center;
-    padding: 100px 24px;
+    padding: 80px 20px;
   }
 
   .cta-final .section-label { color: rgba(0,0,0,0.5); }
-
   .cta-final .section-title { color: var(--preto); }
 
   .cta-final p {
-    font-size: 19px;
-    max-width: 600px;
-    margin: 0 auto 48px;
+    font-size: clamp(15px, 4vw, 18px);
+    max-width: 560px;
+    margin: 0 auto 40px;
     opacity: 0.75;
   }
 
@@ -429,14 +425,17 @@
     color: var(--amarelo);
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 900;
-    font-size: 18px;
+    font-size: 17px;
     letter-spacing: 3px;
     text-transform: uppercase;
-    padding: 18px 52px;
+    padding: 18px 40px;
     text-decoration: none;
     transition: transform 0.2s, box-shadow 0.2s;
     border: none;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    width: auto;
+    max-width: 100%;
   }
 
   .cta-btn:hover {
@@ -448,8 +447,8 @@
   footer {
     background: var(--cinza);
     text-align: center;
-    padding: 32px 24px;
-    font-size: 13px;
+    padding: 28px 20px;
+    font-size: 12px;
     color: #444;
     letter-spacing: 1px;
   }
@@ -469,10 +468,10 @@
 
   /* ─── DIVIDER ─── */
   .divider {
-    width: 60px;
+    width: 50px;
     height: 4px;
     background: var(--amarelo);
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
 
   /* ─── NAV ─── */
@@ -483,33 +482,75 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 18px 40px;
-    background: rgba(10,10,10,0.9);
+    padding: 14px 20px;
+    background: rgba(10,10,10,0.92);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid #1a1a1a;
   }
 
   .nav-brand {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 20px;
+    font-size: 18px;
     letter-spacing: 3px;
     color: var(--amarelo);
   }
 
   .nav-tag {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 2px;
     color: #555;
     text-transform: uppercase;
   }
 
-  @media (max-width: 600px) {
-    nav { padding: 14px 20px; }
-    .fin-box { padding: 32px 20px; }
-    .fin-destaque { flex-direction: column; text-align: center; }
-    .etapa { grid-template-columns: 56px 1fr; }
-    .etapa-body { padding: 20px 20px; }
+  /* ─── TABLET & DESKTOP ─── */
+  @media (min-width: 640px) {
+    section { padding: 100px 32px; }
+
+    nav { padding: 18px 40px; }
+    .nav-brand { font-size: 20px; }
+    .nav-tag { font-size: 12px; }
+
+    .diag-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stats-row {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .sol-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .etapa { grid-template-columns: 80px 1fr; }
+    .etapa-num { font-size: 36px; }
+    .etapa-body { padding: 28px 32px; }
+    .etapa-body h3 { font-size: 20px; }
+    .etapa-body p { font-size: 15px; }
+
+    .fin-box { padding: 48px 40px; }
+    .fin-item { align-items: center; }
+    .fin-item-label { font-size: 15px; }
+    .fin-item-label strong { font-size: 16px; }
+    .fin-item-val { font-size: 22px; }
+    .fin-destaque { padding: 28px 32px; gap: 20px; }
+    .fin-destaque-icon { font-size: 40px; }
+    .fin-destaque-text p { font-size: 15px; }
+
+    .pq-grid { grid-template-columns: repeat(4, 1fr); margin-top: 56px; }
+    .pq-card { padding: 36px 24px; }
+    .pq-icon { font-size: 44px; margin-bottom: 14px; }
+    .pq-card h3 { font-size: 19px; }
+    .pq-card p { font-size: 14px; }
+
+    .sol-card { padding: 36px 28px; }
+    .diag-card { padding: 32px 28px; }
+  }
+
+  @media (min-width: 900px) {
+    .sol-grid { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
